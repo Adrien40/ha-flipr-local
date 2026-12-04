@@ -5,7 +5,7 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
 ## [1.2.2] — 2026-10-21
 
-🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
+# 🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
 
 ### 🧰 Maintenance
 - Typage : compatibilité avec la dernière version de Home Assistant, qui s'appuie désormais sur `probatio` à la place de `voluptuous` pour ses schémas et qui a déplacé `BinarySensorDeviceClass`. `mypy --strict` passe de nouveau. Les anciennes versions de Home Assistant continuent de fonctionner grâce à un import de repli.
@@ -13,11 +13,11 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 ### 📚 Documentation
 - Nouvelle page **[Exemple de Dashboard](docs/dashboard_example.fr.md)** avec le YAML complet du dashboard présenté dans le README (titre avec badges, graphiques et variante compacte), liée depuis le README.
 
-🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
+# 🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
 
 ## [1.2.1] — 2026-09-28
 
-🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
+# 🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
 
 ### 🧰 Maintenance
 - Le manifest déclare maintenant l'échelle de qualité `platinum` (`quality_scale.yaml` documentait déjà toutes les règles). De nouveaux tests garantissent la cohérence entre le manifest, le fichier d'échelle de qualité et les changelogs.
@@ -27,11 +27,11 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 ### 📚 Documentation
 - README : les badges de CI pointent maintenant vers le dépôt réel.
 
-🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
+# 🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
 
 ## [1.2.0] — 2026-09-28
 
-🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
+# 🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
 
 Cette version apporte des analyses planifiées sur des créneaux fixes, un capteur de diagnostic **Redox Brut** et des fondations bien plus solides : typage strict, code modulaire et une suite de plus de 450 tests.
 
@@ -83,22 +83,22 @@ Elle retire aussi les capteurs de chlore estimé, qui ne pouvaient pas être ren
 - `README.md` / `README.fr.md` : retrait du chlore, **Redox Brut**, cas d'usage et limitations synchronisés.
 - `calibration_help.md` / `calibration_help.fr.md` : guide bilingue, calibration Redox et activation des capteurs de diagnostic.
 
-🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
+# 🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
 
 ## [1.1.0] — 2026-05-12
 
-🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
+# 🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
 
 ### ✨ Nouveautés
 - Prise en charge du modèle Flipr Start Max.
 
-🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
+# 🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
 
 ## [1.0.0] — 2026-04-19
 
-🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
+# 🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
 
 ### ✨ Nouveautés
 - Première version stable officielle de l'intégration.
 
-🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
+# 🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬

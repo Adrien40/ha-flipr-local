@@ -5,7 +5,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [1.2.2] — 2026-10-21
 
-🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
+# 🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
 
 ### 🧰 Maintenance
 - Typing: compatibility with the latest Home Assistant, which now relies on `probatio` instead of `voluptuous` for its schemas, and which moved `BinarySensorDeviceClass`. `mypy --strict` passes again. Older Home Assistant versions keep working through a fallback import.
@@ -13,11 +13,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### 📚 Documentation
 - New **[Dashboard Example](docs/dashboard_example.md)** page with the full YAML of the dashboard shown in the README (title with badges, graphs, and a compact variant), linked from the README.
 
-🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
+# 🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
 
 ## [1.2.1] — 2026-09-28
 
-🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
+# 🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
 
 ### 🧰 Maintenance
 - The manifest now declares the `platinum` quality scale (`quality_scale.yaml` already documented every rule). New tests keep the manifest, the quality scale file and the changelogs consistent.
@@ -27,11 +27,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### 📚 Documentation
 - README: the CI badges now point to the real repository.
 
-🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
+# 🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
 
 ## [1.2.0] — 2026-09-28
 
-🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
+# 🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
 
 This release brings analyses scheduled on fixed time slots, a **Raw ORP** diagnostic sensor and a much more solid foundation: strict typing, a modular code base and a test suite of over 450 tests.
 
@@ -83,22 +83,22 @@ It also removes the estimated chlorine sensors, which could not be made reliable
 - `README.md` / `README.fr.md`: documented chlorine removal, **Raw ORP**, use cases, and limitations.
 - `calibration_help.md` / `calibration_help.fr.md`: dual-language guide, ORP offset instructions, and diagnostic entity activation notes.
 
-🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
+# 🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
 
 ## [1.1.0] — 2026-05-12
 
-🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
+# 🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
 
 ### ✨ New features
 - Support for Flipr Start Max model.
 
-🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
+# 🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
 
 ## [1.0.0] — 2026-04-19
 
-🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
+# 🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
 
 ### ✨ New features
 - Initial official stable release.
 
-🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
+# 🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
