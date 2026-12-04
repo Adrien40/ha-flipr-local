@@ -26,4 +26,4 @@ jobs:
         run: pip install -r requirements_test.txt
 
       - name: Run tests with coverage
-        run: pytest --cov --cov-fail-under=95
+        run: pytest --cov --cov-fail-under=100

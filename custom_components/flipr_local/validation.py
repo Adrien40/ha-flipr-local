@@ -120,8 +120,6 @@ def validate_calibration(data: dict[str, Any]) -> dict[str, Any] | tuple[str, st
         return (CONF_PH_REF_4, "ph_ref_out_of_range")
     if abs(c7_mv - c4_mv) < 1.0:
         return (CONF_PH_CALIB_7, "ph_calibration_equal")
-    if abs(ref7 - ref4) < 0.01:
-        return (CONF_PH_REF_7, "ph_reference_equal")
     if c7_mv > c4_mv:
         return (CONF_PH_CALIB_7, "ph_slope_mismatch")
 

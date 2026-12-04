@@ -836,8 +836,7 @@ class FliprDataCoordinator(DataUpdateCoordinator):
                                     received_payload = payload
                                     break
 
-                            if received_payload:
-                                break
+                            break
 
                         else:
                             _LOGGER.info(
