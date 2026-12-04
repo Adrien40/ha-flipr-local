@@ -1,6 +1,9 @@
 # Flipr Local - Changelog
 
-## 1.2.2
+All notable changes to this project are documented in this file.
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+
+## [1.2.2] — 2026-10-21
 
 🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
 
@@ -12,7 +15,7 @@
 
 🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
 
-## 1.2.1
+## [1.2.1] — 2026-09-28
 
 🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
 
@@ -26,7 +29,7 @@
 
 🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
 
-## 1.2.0
+## [1.2.0] — 2026-09-28
 
 🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
 
@@ -82,7 +85,7 @@ It also removes the estimated chlorine sensors, which could not be made reliable
 
 🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
 
-## 1.1.0
+## [1.1.0] — 2026-05-12
 
 🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
 
@@ -91,7 +94,7 @@ It also removes the estimated chlorine sensors, which could not be made reliable
 
 🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
 
-## 1.0.0
+## [1.0.0] — 2026-04-19
 
 🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
 

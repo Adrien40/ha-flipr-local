@@ -1,6 +1,9 @@
 # Flipr Local - Journal des modifications
 
-## 1.2.2
+Toutes les modifications notables du projet sont documentées dans ce fichier.
+Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
+
+## [1.2.2] — 2026-10-21
 
 🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
 
@@ -12,7 +15,7 @@
 
 🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
 
-## 1.2.1
+## [1.2.1] — 2026-09-28
 
 🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
 
@@ -26,7 +29,7 @@
 
 🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
 
-## 1.2.0
+## [1.2.0] — 2026-09-28
 
 🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
 
@@ -82,7 +85,7 @@ Elle retire aussi les capteurs de chlore estimé, qui ne pouvaient pas être ren
 
 🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
 
-## 1.1.0
+## [1.1.0] — 2026-05-12
 
 🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
 
@@ -91,7 +94,7 @@ Elle retire aussi les capteurs de chlore estimé, qui ne pouvaient pas être ren
 
 🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
 
-## 1.0.0
+## [1.0.0] — 2026-04-19
 
 🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
 
