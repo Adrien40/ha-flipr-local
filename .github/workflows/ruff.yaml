@@ -1,9 +1,12 @@
 name: Linting
-  
+
 on:
   push:
   pull_request:
   workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   ruff:
@@ -12,12 +15,12 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v7
 
-      - name: Install Ruff
+      - name: Check for logic and style errors
         uses: astral-sh/ruff-action@v4.1.0
         with:
           args: "check"
 
-      - name: Check formatting with Ruff
+      - name: Check formatting
         uses: astral-sh/ruff-action@v4.1.0
         with:
           args: "format --check"
