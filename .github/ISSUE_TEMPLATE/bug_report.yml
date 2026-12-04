@@ -1,0 +1,56 @@
+name: Bug report
+description: Something does not work as expected
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a bug.
+        Please check the Troubleshooting section of the README first.
+  - type: input
+    id: integration-version
+    attributes:
+      label: Integration version
+      placeholder: "1.2.2"
+    validations:
+      required: true
+  - type: input
+    id: ha-version
+    attributes:
+      label: Home Assistant version
+      placeholder: "2026.11.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: install-method
+    attributes:
+      label: Installation method
+      options:
+        - Marketplace
+        - HACS
+        - Manual
+    validations:
+      required: true
+  - type: input
+    id: hardware
+    attributes:
+      label: Flipr model and Bluetooth adapter
+      description: For example Flipr Start / Start Max, ESPHome Bluetooth Proxy or USB adapter.
+      placeholder: "Flipr Start Max + ESPHome Bluetooth Proxy"
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Describe the problem and what you expected instead. Screenshots are welcome.
+    validations:
+      required: true
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Diagnostics and debug logs
+      description: Download diagnostics from Settings > Devices & services > Flipr Local (sensitive data is redacted automatically), and include relevant debug logs.
+      render: text
+    validations:
+      required: false
