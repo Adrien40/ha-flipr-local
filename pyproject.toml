@@ -36,3 +36,12 @@ branch = true
 [tool.coverage.report]
 show_missing = true
 skip_covered = false
+
+[tool.mypy]
+python_version = "3.14"
+strict = true
+files = ["custom_components/flipr_local"]
+
+[[tool.mypy.overrides]]
+module = ["bleak.*", "bleak_retry_connector.*"]
+ignore_missing_imports = true

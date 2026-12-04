@@ -8,7 +8,9 @@ venv/
 .DS_Store
 
 .coverage
+coverage.xml
 htmlcov/
 .pytest_cache/
 .hypothesis/
+.mypy_cache/
 .ruff_cache/
