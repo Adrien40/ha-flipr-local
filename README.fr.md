@@ -1,7 +1,7 @@
 [![English](https://img.shields.io/badge/Language-English-red)](README.md) [![Français](https://img.shields.io/badge/Langue-Fran%C3%A7ais-blue)](#)
 
 # Flipr Local pour Home Assistant 🐬
-[![hacs_badge](https://img.shields.io/badge/HACS-Custom-orange.svg)](https://github.com/hacs/integration)
+[![hacs_badge](https://img.shields.io/badge/HACS-Custom-0288D1.svg)](https://github.com/hacs/integration)
 [![GitHub Release](https://img.shields.io/github/v/release/Adrien40/ha-flipr-local)](https://github.com/Adrien40/ha-flipr-local/releases)
 [![Licence : GPL v3](https://img.shields.io/badge/Licence-GPLv3-blue.svg)](LICENSE)
 [![Tests](https://img.shields.io/github/actions/workflow/status/Adrien40/ha-flipr-local/tests.yaml?branch=main&label=tests)](https://github.com/Adrien40/ha-flipr-local/actions/workflows/tests.yaml)
@@ -99,6 +99,8 @@ Flipr Local permet de remplacer le cloud par une solution de **local control**, 
 ### 🚀 Installation
 
 #### Via HACS (Recommandé)
+
+[![Ouvrir dans HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=Adrien40&repository=ha-flipr-local&category=integration)
 Ce dépôt n'étant pas (encore) dans la liste officielle par défaut, vous devez l'ajouter en tant que dépôt personnalisé.
 
 1. Ouvrez **HACS** dans votre Home Assistant.
