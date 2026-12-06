@@ -4,13 +4,14 @@
 [![hacs_badge](https://img.shields.io/badge/HACS-Custom-0288D1.svg)](https://github.com/hacs/integration)
 [![GitHub Release](https://img.shields.io/github/v/release/Adrien40/ha-flipr-local)](https://github.com/Adrien40/ha-flipr-local/releases)
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
+[![Quality Scale](https://img.shields.io/badge/HA%20Quality%20Scale-Platinum-e5e4e2)](custom_components/flipr_local/quality_scale.yaml)
+
 [![Tests](https://img.shields.io/github/actions/workflow/status/Adrien40/ha-flipr-local/tests.yaml?branch=main&label=tests)](https://github.com/Adrien40/ha-flipr-local/actions/workflows/tests.yaml)
-[![HACS](https://img.shields.io/github/actions/workflow/status/Adrien40/ha-flipr-local/hacs.yaml?branch=main&label=hacs)](https://github.com/Adrien40/ha-flipr-local/actions/workflows/hacs.yaml)
-[![Hassfest](https://img.shields.io/github/actions/workflow/status/Adrien40/ha-flipr-local/hassfest.yaml?branch=main&label=hassfest)](https://github.com/Adrien40/ha-flipr-local/actions/workflows/hassfest.yaml)
 [![Linting](https://img.shields.io/github/actions/workflow/status/Adrien40/ha-flipr-local/ruff.yaml?branch=main&label=lint)](https://github.com/Adrien40/ha-flipr-local/actions/workflows/ruff.yaml)
 [![Typing](https://img.shields.io/github/actions/workflow/status/Adrien40/ha-flipr-local/mypy.yaml?branch=main&label=mypy%20--strict)](https://github.com/Adrien40/ha-flipr-local/actions/workflows/mypy.yaml)
+[![HACS](https://img.shields.io/github/actions/workflow/status/Adrien40/ha-flipr-local/hacs.yaml?branch=main&label=hacs)](https://github.com/Adrien40/ha-flipr-local/actions/workflows/hacs.yaml)
+[![Hassfest](https://img.shields.io/github/actions/workflow/status/Adrien40/ha-flipr-local/hassfest.yaml?branch=main&label=hassfest)](https://github.com/Adrien40/ha-flipr-local/actions/workflows/hassfest.yaml)
 [![CodeQL](https://img.shields.io/github/actions/workflow/status/Adrien40/ha-flipr-local/codeql.yaml?branch=main&label=codeql)](https://github.com/Adrien40/ha-flipr-local/actions/workflows/codeql.yaml)
-[![Quality Scale](https://img.shields.io/badge/HA%20Quality%20Scale-Platinum-e5e4e2)](custom_components/flipr_local/quality_scale.yaml)
 
 If you find this project useful, you can support its development 🙏
 
