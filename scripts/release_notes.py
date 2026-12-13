@@ -30,8 +30,8 @@ DEFAULT_CHANGELOG = ROOT / "CHANGELOG.md"
 DEFAULT_CHANGELOG_FR = ROOT / "CHANGELOG.fr.md"
 
 _BASE_VERSION = re.compile(r"\d+\.\d+\.\d+")
-# A line made only of symbols/emoji (the decorative separators around each
-# version block, horizontal rules): no letter, digit or whitespace.
+# A line made only of symbols/emoji (horizontal rules, bare emoji separators):
+# no letter, digit or whitespace. H1 emoji banners ("# <emoji>") are kept.
 _DECORATION = re.compile(r"^[^\w\s]+$")
 
 
