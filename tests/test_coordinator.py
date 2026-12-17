@@ -907,6 +907,18 @@ async def test_update_schedule_noop_after_shutdown(coordinator):
     assert coordinator.next_slot is next_slot_before
 
 
+async def test_update_schedule_noop_when_entry_is_gone(hass, coordinator):
+    """update_schedule must be a no-op if the config entry is no longer present."""
+    next_slot_before = coordinator.next_slot
+    original_async_get_entry = hass.config_entries.async_get_entry
+    hass.config_entries.async_get_entry = lambda entry_id: None
+    try:
+        coordinator.update_schedule()
+        assert coordinator.next_slot is next_slot_before
+    finally:
+        hass.config_entries.async_get_entry = original_async_get_entry
+
+
 async def test_startup_with_no_recent_ble_signal_marks_out_of_range(
     setup_integration, ble
 ):
