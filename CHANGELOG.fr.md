@@ -3,6 +3,21 @@
 Toutes les modifications notables du projet sont documentées dans ce fichier.
 Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## [1.2.3] — 2026-12-16
+
+# 🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
+
+### 🐛 Corrections
+- **Ajout manuel Bluetooth** : les sondes qui ne diffusent pas leur nom apparaissent désormais aussi dans la liste des appareils détectés (sans doublons).
+- **Réparations** : supprimer l'intégration efface aussi l'alerte « sonde injoignable » si elle était affichée.
+- **Bouton Nouvelle Analyse** : correction d'un cas rare où le bouton pouvait rester bloqué si l'intégration était supprimée au moment du clic.
+
+### 🧰 Maintenance
+- Utilisation des unités standard Home Assistant (et le capteur de diagnostic de tension batterie est reconnu comme une tension).
+- Nettoyage interne du code et des fichiers de traduction.
+
+# 🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
+
 ## [1.2.2] — 2026-10-21
 
 # 🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬

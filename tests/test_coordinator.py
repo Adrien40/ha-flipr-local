@@ -1128,3 +1128,11 @@ async def test_retry_callback_falls_back_without_entry(hass, coordinator):
         mock_task.call_args.args[0].close()  # avoid an un-awaited coroutine warning
     finally:
         hass.config_entries.async_get_entry = original_async_get_entry
+
+
+async def test_establish_connection_returning_none_triggers_ble_error(coordinator, ble):
+    """If establish_connection unexpectedly returns None, handle it as a BLE error."""
+    coordinator.retry_count = 2  # retries already consumed
+    ble.establish.side_effect = AsyncMock(return_value=None)
+    await coordinator.async_refresh()
+    assert coordinator.data["bluetooth_status"] == BT_STATUS_ERROR

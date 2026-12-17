@@ -482,7 +482,8 @@ async def test_button_logs_timeout_without_leaving_action_running(hass, coordina
 
 
 async def test_button_does_not_schedule_task_when_entry_is_gone(hass, coordinator):
-    """If the config entry disappeared mid-press, no background task is scheduled."""
+    """If the config entry disappeared mid-press, no background task is scheduled
+    and neither action_running nor _force_one_shot is left armed."""
     coordinator.async_request_refresh = AsyncMock()
     original_async_get_entry = hass.config_entries.async_get_entry
     hass.config_entries.async_get_entry = lambda entry_id: None
@@ -492,6 +493,8 @@ async def test_button_does_not_schedule_task_when_entry_is_gone(hass, coordinato
         )
         await hass.async_block_till_done(wait_background_tasks=True)
         coordinator.async_request_refresh.assert_not_awaited()
+        assert coordinator.data["action_running"] is False
+        assert coordinator._force_one_shot is False
     finally:
         hass.config_entries.async_get_entry = original_async_get_entry
 

@@ -61,13 +61,9 @@
       }
     },
     "error": {
-      "cannot_connect": "❌ Fallo al conectar con Flipr",
-      "already_configured": "⚠️ Este dispositivo ya está configurado",
       "unknown": "❓ Error desconocido",
       "invalid_mac": "❌ Formato inválido (ej: AA:BB:CC:DD:EE:FF)",
-      "invalid_selection": "❌ Selección inválida. Por favor, elige un dispositivo.",
       "ph_calibration_equal": "❌ Los valores de calibración de pH deben ser diferentes",
-      "ph_reference_equal": "❌ Los valores de referencia de pH deben ser diferentes",
       "ph_slope_mismatch": "❌ Las pendientes de calibración y referencia deben coincidir",
       "ph_mv_out_of_range": "❌ Los valores mV deben estar entre 500-3000",
       "ph_ref_out_of_range": "❌ pH 4: 2.5-5.5, pH 7: 6.5-7.5",
@@ -146,7 +142,6 @@
       "temp_threshold_error": "❌ La temperatura mínima debe ser menor que la temperatura máxima",
       "unknown": "❓ Error desconocido",
       "ph_calibration_equal": "❌ Los valores de calibración de pH deben ser diferentes",
-      "ph_reference_equal": "❌ Los valores de referencia de pH deben ser diferentes",
       "ph_slope_mismatch": "❌ Las pendientes de calibración y referencia deben coincidir",
       "ph_mv_out_of_range": "❌ Los valores mV deben estar entre 500-3000",
       "ph_ref_out_of_range": "❌ pH 4: 2.5-5.5, pH 7: 6.5-7.5"

@@ -51,6 +51,7 @@ from .const import (
     DEFAULT_TEMP_MAX,
     DEFAULT_TEMP_MIN,
     DOMAIN,
+    FLIPR_SERVICE_UUIDS,
 )
 from .model import get_flipr_model
 from .validation import _flatten_sections, validate_calibration
@@ -160,14 +161,22 @@ class FliprConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         device_entries: list[str] = []
         mac_to_display: dict[str, str] = {}
         for info in async_discovered_service_info(self.hass, False):
-            if info.name:
-                name_up = info.name.upper()
-                if name_up.startswith(("FLIPR", "F2", "F3")):
-                    list_model = get_flipr_model(info.name)
-                    display = self._get_display_name(info.name, list_model)
-                    entry = f"{display} ({info.address.upper()})"
-                    device_entries.append(entry)
-                    mac_to_display[info.address.upper()] = entry
+            name_matches = bool(
+                info.name and info.name.upper().startswith(("FLIPR", "F2", "F3"))
+            )
+            uuid_matches = any(
+                uuid.lower() in FLIPR_SERVICE_UUIDS
+                for uuid in (info.service_uuids or ())
+            )
+            if name_matches or uuid_matches:
+                mac_up = info.address.upper()
+                if mac_up in mac_to_display:
+                    continue
+                list_model = get_flipr_model(info.name)
+                display = self._get_display_name(info.name, list_model)
+                entry = f"{display} ({mac_up})"
+                device_entries.append(entry)
+                mac_to_display[mac_up] = entry
 
         default_selection: str | None = None
         if self._mac_address:

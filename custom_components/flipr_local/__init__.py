@@ -8,6 +8,7 @@ from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers.dispatcher import async_dispatcher_send
+from homeassistant.helpers.issue_registry import async_delete_issue
 from homeassistant.helpers.storage import Store
 
 from .const import (
@@ -18,7 +19,13 @@ from .const import (
     PLATFORMS,
     REMOVED_ENTITIES,
 )
-from .coordinator import FliprDataCoordinator, format_mac_safe, get_opt, store_key
+from .coordinator import (
+    FliprDataCoordinator,
+    format_mac_safe,
+    get_opt,
+    stale_issue_id,
+    store_key,
+)
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -49,7 +56,7 @@ async def update_listener(hass: HomeAssistant, entry: FliprConfigEntry) -> None:
     if (mode_changed or gw_changed) and new_use_gw and new_sync_mode is not None:
         coordinator.set_pending_cmd("mode", int(new_sync_mode))
         coordinator.request_one_shot_analysis()
-        if coordinator._is_shutdown:
+        if coordinator.is_shutdown:
             _LOGGER.debug(
                 "Skipping sync mode refresh for %s: coordinator is shutting down",
                 coordinator.safe_mac,
@@ -135,3 +142,4 @@ async def async_remove_entry(hass: HomeAssistant, entry: FliprConfigEntry) -> No
     if mac:
         store: Store[dict[str, Any]] = Store(hass, 1, store_key(mac))
         await store.async_remove()
+        async_delete_issue(hass, DOMAIN, stale_issue_id(format_mac_safe(mac)))

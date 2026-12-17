@@ -61,13 +61,9 @@
       }
     },
     "error": {
-      "cannot_connect": "❌ Kunde inte ansluta till Flipr",
-      "already_configured": "⚠️ Den här enheten är redan konfigurerad",
       "unknown": "❓ Okänt fel",
       "invalid_mac": "❌ Ogiltigt format (t.ex. AA:BB:CC:DD:EE:FF)",
-      "invalid_selection": "❌ Ogiltigt val. Välj en enhet.",
       "ph_calibration_equal": "❌ pH-kalibreringsvärden måste vara olika",
-      "ph_reference_equal": "❌ pH-referensvärden måste vara olika",
       "ph_slope_mismatch": "❌ Kalibrerings- och referenslutningar måste matcha",
       "ph_mv_out_of_range": "❌ mV-värden måste vara mellan 500-3000",
       "ph_ref_out_of_range": "❌ pH 4: 2.5-5.5, pH 7: 6.5-7.5",
@@ -146,7 +142,6 @@
       "temp_threshold_error": "❌ Minsta temperatur måste vara lägre än maximal temperatur",
       "unknown": "❓ Okänt fel",
       "ph_calibration_equal": "❌ pH-kalibreringsvärden måste vara olika",
-      "ph_reference_equal": "❌ pH-referensvärden måste vara olika",
       "ph_slope_mismatch": "❌ Kalibrerings- och referenslutningar måste matcha",
       "ph_mv_out_of_range": "❌ mV-värden måste vara mellan 500-3000",
       "ph_ref_out_of_range": "❌ pH 4: 2.5-5.5, pH 7: 6.5-7.5"

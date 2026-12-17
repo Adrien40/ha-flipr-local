@@ -61,13 +61,9 @@
       }
     },
     "error": {
-      "cannot_connect": "❌ 連線 Flipr 失敗",
-      "already_configured": "⚠️ 此裝置已設定",
       "unknown": "❓ 未知錯誤",
       "invalid_mac": "❌ 格式無效 (例如：AA:BB:CC:DD:EE:FF)",
-      "invalid_selection": "❌ 選擇無效。請選擇一個裝置。",
       "ph_calibration_equal": "❌ pH 校準值必須不同",
-      "ph_reference_equal": "❌ pH 參考值必須不同",
       "ph_slope_mismatch": "❌ 校準和參考斜率必須相符",
       "ph_mv_out_of_range": "❌ mV 值必須在 500-3000 之間",
       "ph_ref_out_of_range": "❌ pH 4: 2.5-5.5, pH 7: 6.5-7.5",
@@ -146,7 +142,6 @@
       "temp_threshold_error": "❌ 最低溫度必須低於最高溫度",
       "unknown": "❓ 未知錯誤",
       "ph_calibration_equal": "❌ pH 校準值必須不同",
-      "ph_reference_equal": "❌ pH 參考值必須不同",
       "ph_slope_mismatch": "❌ 校準和參考斜率必須相符",
       "ph_mv_out_of_range": "❌ mV 值必須在 500-3000 之間",
       "ph_ref_out_of_range": "❌ pH 4: 2.5-5.5, pH 7: 6.5-7.5"

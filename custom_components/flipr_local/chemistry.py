@@ -90,10 +90,15 @@ def compute_isl(
     tds: float | None,
 ) -> float | None:
     """Langelier Saturation Index; None if an input is missing/invalid."""
-    if not _all_finite(temp, ph, tac, th, tds):
+    if (
+        temp is None
+        or ph is None
+        or tac is None
+        or th is None
+        or tds is None
+        or not _all_finite(temp, ph, tac, th, tds)
+    ):
         return None
-    assert temp is not None and ph is not None and tac is not None
-    assert th is not None and tds is not None
     if tac <= 0 or th <= 0 or tds <= 0:
         return None
     try:
@@ -112,10 +117,14 @@ def compute_ph_equilibrium(
     tds: float | None,
 ) -> float | None:
     """Equilibrium (saturation) pH; None if an input is missing/invalid."""
-    if not _all_finite(temp, tac, th, tds):
+    if (
+        temp is None
+        or tac is None
+        or th is None
+        or tds is None
+        or not _all_finite(temp, tac, th, tds)
+    ):
         return None
-    assert temp is not None and tac is not None
-    assert th is not None and tds is not None
     if tac <= 0 or th <= 0 or tds <= 0:
         return None
     try:

@@ -5,7 +5,11 @@ import logging
 
 from homeassistant.components.number import NumberMode, RestoreNumber
 from homeassistant.config_entries import ConfigEntry
-from homeassistant.const import EntityCategory
+from homeassistant.const import (
+    CONCENTRATION_PARTS_PER_MILLION,
+    EntityCategory,
+    UnitOfTime,
+)
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers.dispatcher import async_dispatcher_connect
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
@@ -65,7 +69,7 @@ async def async_setup_entry(
                 0,
                 entry_id,
                 model_name,
-                "ppm",
+                CONCENTRATION_PARTS_PER_MILLION,
             ),
             FliprWaterConfigNumber(
                 coordinator,
@@ -113,7 +117,7 @@ class FliprUpdateIntervalNumber(CoordinatorEntity[FliprDataCoordinator], Restore
         self._attr_native_min_value = 5
         self._attr_native_max_value = 1440
         self._attr_native_step = 1
-        self._attr_native_unit_of_measurement = "min"
+        self._attr_native_unit_of_measurement = UnitOfTime.MINUTES
         self._attr_entity_category = EntityCategory.CONFIG
         self._attr_mode = NumberMode.BOX
         self._attr_device_info = flipr_device_info(mac, model_name)

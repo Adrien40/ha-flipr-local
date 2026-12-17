@@ -3,6 +3,21 @@
 All notable changes to this project are documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.2.3] — 2026-12-16
+
+# 🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
+
+### 🐛 Bug fixes
+- **Manual Bluetooth setup**: probes that don't broadcast their name now appear in the discovered devices list (without duplicates).
+- **Repairs**: deleting the integration now also clears any "unreachable probe" warning.
+- **New Analysis button**: fixed an edge case that could leave the button stuck if the integration was removed mid-press.
+
+### 🧰 Maintenance
+- Uses standard Home Assistant units (and marks the diagnostic battery voltage sensor as a voltage entity).
+- General code and translation cleanup.
+
+# 🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
+
 ## [1.2.2] — 2026-10-21
 
 # 🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬

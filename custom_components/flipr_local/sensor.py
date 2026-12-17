@@ -23,7 +23,13 @@ from homeassistant.components.sensor import (
     SensorStateClass,
 )
 from homeassistant.config_entries import ConfigEntry
-from homeassistant.const import EntityCategory, UnitOfTemperature
+from homeassistant.const import (
+    PERCENTAGE,
+    SIGNAL_STRENGTH_DECIBELS_MILLIWATT,
+    EntityCategory,
+    UnitOfElectricPotential,
+    UnitOfTemperature,
+)
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
@@ -89,7 +95,7 @@ async def async_setup_entry(
                 mac_address,
                 "orp",
                 None,
-                "mV",
+                UnitOfElectricPotential.MILLIVOLT,
                 model_name=model_name,
                 state_class=SensorStateClass.MEASUREMENT,
             ),
@@ -130,7 +136,7 @@ async def async_setup_entry(
                 mac_address,
                 "ph_raw",
                 None,
-                "mV",
+                UnitOfElectricPotential.MILLIVOLT,
                 category=EntityCategory.DIAGNOSTIC,
                 model_name=model_name,
                 state_class=SensorStateClass.MEASUREMENT,
@@ -141,7 +147,7 @@ async def async_setup_entry(
                 mac_address,
                 "orp_raw",
                 None,
-                "mV",
+                UnitOfElectricPotential.MILLIVOLT,
                 1,
                 category=EntityCategory.DIAGNOSTIC,
                 model_name=model_name,
@@ -165,7 +171,7 @@ async def async_setup_entry(
                 mac_address,
                 "battery_level",
                 SensorDeviceClass.BATTERY,
-                "%",
+                PERCENTAGE,
                 category=EntityCategory.DIAGNOSTIC,
                 model_name=model_name,
                 state_class=SensorStateClass.MEASUREMENT,
@@ -174,8 +180,8 @@ async def async_setup_entry(
                 coordinator,
                 mac_address,
                 "battery",
-                None,
-                "mV",
+                SensorDeviceClass.VOLTAGE,
+                UnitOfElectricPotential.MILLIVOLT,
                 category=EntityCategory.DIAGNOSTIC,
                 model_name=model_name,
                 state_class=SensorStateClass.MEASUREMENT,
@@ -309,7 +315,7 @@ class FliprBluetoothStatusSensor(CoordinatorEntity[FliprDataCoordinator], Sensor
 class FliprRealTimeRSSISensor(CoordinatorEntity[FliprDataCoordinator], RestoreSensor):
     _attr_has_entity_name = True
     _attr_device_class = SensorDeviceClass.SIGNAL_STRENGTH
-    _attr_native_unit_of_measurement = "dBm"
+    _attr_native_unit_of_measurement = SIGNAL_STRENGTH_DECIBELS_MILLIWATT
     _attr_state_class = SensorStateClass.MEASUREMENT
     _attr_entity_category = EntityCategory.DIAGNOSTIC
     _attr_translation_key = "rssi"

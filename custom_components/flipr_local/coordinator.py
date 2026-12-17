@@ -112,6 +112,10 @@ def store_key(mac: str) -> str:
     return f"{DOMAIN}_{mac.replace(':', '').lower()}"
 
 
+def stale_issue_id(safe_mac: str) -> str:
+    return f"stale_{safe_mac}"
+
+
 def format_mac_safe(mac: str | None) -> str:
     if not mac or len(mac) < 17:
         return "XX:XX:XX:XX:XX:XX"
@@ -178,6 +182,10 @@ class FliprDataCoordinator(DataUpdateCoordinator):
         self.last_configured_use_gw = get_opt(entry, CONF_USE_GATEWAY, True)
 
         self.update_schedule()
+
+    @property
+    def is_shutdown(self) -> bool:
+        return self._is_shutdown
 
     @property
     def entry_id(self) -> str:
@@ -451,7 +459,7 @@ class FliprDataCoordinator(DataUpdateCoordinator):
         self.update_volatile_state({"bluetooth_status": status})
 
     def _issue_id(self) -> str:
-        return f"stale_{self.safe_mac}"
+        return stale_issue_id(self.safe_mac)
 
     def _check_stale_issue(self) -> None:
         """Create a repair issue if unreachable for longer than REPAIR_STALE_AFTER."""
@@ -727,7 +735,8 @@ class FliprDataCoordinator(DataUpdateCoordinator):
                     ),
                     timeout=TIMEOUT_BLE_CONN,
                 )
-                assert client is not None
+                if client is None:
+                    raise RuntimeError("BLE connection returned no client")
 
                 received_data_queue: asyncio.Queue[bytes] = asyncio.Queue(maxsize=32)
 

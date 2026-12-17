@@ -40,6 +40,7 @@ from custom_components.flipr_local.const import (
     CONF_TEMP_OFFSET,
     CONF_USE_GATEWAY,
     DOMAIN,
+    FLIPR_SERVICE_UUIDS,
 )
 from custom_components.flipr_local.validation import (
     _flatten_sections,
@@ -69,14 +70,17 @@ def _valid_calibration(**over) -> dict:
 
 
 def _service_info(
-    name: str = "Flipr 12345", address: str = MAC
+    name: str = "Flipr 12345",
+    address: str = MAC,
+    service_uuids: list[str] | None = None,
 ) -> BluetoothServiceInfoBleak:
+    uuids = service_uuids or []
     device = BLEDevice(address, name, {})
     adv = AdvertisementData(
         local_name=name,
         manufacturer_data={},
         service_data={},
-        service_uuids=[],
+        service_uuids=uuids,
         rssi=-60,
         tx_power=None,
         platform_data=(),
@@ -87,7 +91,7 @@ def _service_info(
         rssi=-60,
         manufacturer_data={},
         service_data={},
-        service_uuids=[],
+        service_uuids=uuids,
         source="local",
         device=device,
         advertisement=adv,
@@ -739,3 +743,24 @@ async def test_reconfigure_skips_other_devices_in_the_scan(hass, coordinator, en
         await hass.async_block_till_done()
     assert result["reason"] == "reconfigure_successful"
     assert entry.data[CONF_MAC_ADDRESS] == NEW_MAC
+
+
+async def test_user_flow_lists_nameless_device_matching_service_uuid(hass):
+    """A Flipr advertising only a known service_uuid (no local name) must still
+    appear once in the manual user-flow dropdown, matching manifest.json."""
+    uuid_only = _service_info(
+        name="",
+        address=MAC,
+        service_uuids=[next(iter(FLIPR_SERVICE_UUIDS))],
+    )
+    with (
+        patch(DISCOVERED, return_value=[uuid_only, uuid_only]),
+        patch(SETUP, return_value=True),
+    ):
+        result = await hass.config_entries.flow.async_init(
+            DOMAIN, context={"source": SOURCE_USER}
+        )
+    assert result["type"] is FlowResultType.FORM
+    selector = result["data_schema"].schema[CONF_MAC_ADDRESS]
+    options = selector.config["options"]
+    assert sum(1 for opt in options if MAC in opt) == 1

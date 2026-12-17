@@ -61,13 +61,9 @@
       }
     },
     "error": {
-      "cannot_connect": "❌ Povezivanje s Fliprom nije uspjelo",
-      "already_configured": "⚠️ Ovaj uređaj je već konfiguriran",
       "unknown": "❓ Nepoznata pogreška",
       "invalid_mac": "❌ Nevažeći format (npr. AA:BB:CC:DD:EE:FF)",
-      "invalid_selection": "❌ Nevažeći odabir. Molimo odaberite uređaj.",
       "ph_calibration_equal": "❌ Vrijednosti kalibracije pH moraju biti različite",
-      "ph_reference_equal": "❌ Referentne vrijednosti pH moraju biti različite",
       "ph_slope_mismatch": "❌ Nagibi kalibracije i referenci moraju se podudarati",
       "ph_mv_out_of_range": "❌ Vrijednosti mV moraju biti između 500-3000",
       "ph_ref_out_of_range": "❌ pH 4: 2.5-5.5, pH 7: 6.5-7.5",
@@ -146,7 +142,6 @@
       "temp_threshold_error": "❌ Minimalna temperatura mora biti niža od maksimalne temperature",
       "unknown": "❓ Nepoznata pogreška",
       "ph_calibration_equal": "❌ Vrijednosti kalibracije pH moraju biti različite",
-      "ph_reference_equal": "❌ Referentne vrijednosti pH moraju biti različite",
       "ph_slope_mismatch": "❌ Nagibi kalibracije i referenci moraju se podudarati",
       "ph_mv_out_of_range": "❌ Vrijednosti mV moraju biti između 500-3000",
       "ph_ref_out_of_range": "❌ pH 4: 2.5-5.5, pH 7: 6.5-7.5"

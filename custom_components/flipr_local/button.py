@@ -48,7 +48,7 @@ class FliprForceAnalysisButton(CoordinatorEntity[FliprDataCoordinator], ButtonEn
         self._attr_device_info = flipr_device_info(mac, model_name)
 
     async def async_press(self) -> None:
-        if self.coordinator._is_shutdown:
+        if self.coordinator.is_shutdown:
             _LOGGER.debug(
                 "Ignoring button press for %s: coordinator is shutting down",
                 self.coordinator.safe_mac,
@@ -59,6 +59,14 @@ class FliprForceAnalysisButton(CoordinatorEntity[FliprDataCoordinator], ButtonEn
             _LOGGER.warning(
                 "Analysis already running on Flipr (timeout: %ss)",
                 TIMEOUT_FORCE_REFRESH,
+            )
+            return
+
+        entry = self.hass.config_entries.async_get_entry(self.coordinator.entry_id)
+        if not entry:
+            _LOGGER.debug(
+                "Ignoring button press for %s: config entry not found",
+                self.coordinator.safe_mac,
             )
             return
 
@@ -91,10 +99,8 @@ class FliprForceAnalysisButton(CoordinatorEntity[FliprDataCoordinator], ButtonEn
             finally:
                 self.coordinator.update_volatile_state({"action_running": False})
 
-        entry = self.hass.config_entries.async_get_entry(self.coordinator.entry_id)
-        if entry:
-            entry.async_create_background_task(
-                self.hass,
-                _run_analysis(),
-                "flipr_button_refresh",
-            )
+        entry.async_create_background_task(
+            self.hass,
+            _run_analysis(),
+            "flipr_button_refresh",
+        )
