@@ -63,10 +63,16 @@
       "service_uuid": "0000e302-0000-1000-8000-00805f9b34fb"
     }
   ],
+  "categories": [
+    "water.pools_spas"
+  ],
   "codeowners": [
     "@Adrien40"
   ],
   "config_flow": true,
+  "connectivity": [
+    "bluetooth"
+  ],
   "dependencies": [
     "bluetooth"
   ],
