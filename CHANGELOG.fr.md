@@ -3,6 +3,18 @@
 Toutes les modifications notables du projet sont documentées dans ce fichier.
 Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## [1.2.4] — 2026-12-29
+
+# 🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
+
+### 🐛 Corrections
+- **Flux de configuration** : la saisie manuelle d'adresse MAC définit désormais toujours le `unique_id` de l'entrée (empêchant les doublons et les redécouvertes répétées), et l'ajout d'une sonde déjà découverte via *Ajouter une intégration* n'échoue plus avec `already_in_progress`.
+
+### 🧰 Maintenance
+- Ajout des métadonnées `categories` et `connectivity` dans `manifest.json`.
+
+# 🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
+
 ## [1.2.3] — 2026-12-16
 
 # 🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬

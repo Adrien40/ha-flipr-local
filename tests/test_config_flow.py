@@ -373,6 +373,42 @@ async def test_manual_entry_step(hass):
         )
         assert result["step_id"] == "user"
 
+        selection = _default_of(result, CONF_MAC_ADDRESS)
+        assert "11:22:33:44:55:66" in selection
+        result = await hass.config_entries.flow.async_configure(
+            result["flow_id"], _user_input(selection)
+        )
+    assert result["type"] is FlowResultType.CREATE_ENTRY
+    assert result["data"][CONF_MAC_ADDRESS] == "11:22:33:44:55:66"
+    assert result["result"].unique_id == "11:22:33:44:55:66"
+
+
+async def test_user_flow_succeeds_while_bluetooth_discovery_in_progress(hass):
+    """Adding a discovered probe through Add integration must not abort
+    with already_in_progress when its Bluetooth discovery flow is pending."""
+    with (
+        patch(DISCOVERED, return_value=[_service_info()]),
+        patch(SETUP, return_value=True),
+    ):
+        discovery = await hass.config_entries.flow.async_init(
+            DOMAIN, context={"source": SOURCE_BLUETOOTH}, data=_service_info()
+        )
+        assert discovery["type"] is FlowResultType.FORM
+
+        user_flow = await hass.config_entries.flow.async_init(
+            DOMAIN, context={"source": SOURCE_USER}
+        )
+        assert user_flow["type"] is FlowResultType.FORM
+        options = user_flow["data_schema"].schema[CONF_MAC_ADDRESS].config["options"]
+        selection = next(opt for opt in options if MAC in opt)
+
+        result = await hass.config_entries.flow.async_configure(
+            user_flow["flow_id"], _user_input(selection)
+        )
+    assert result["type"] is FlowResultType.CREATE_ENTRY
+    assert result["data"][CONF_MAC_ADDRESS] == MAC
+    assert result["result"].unique_id == MAC
+
 
 async def test_manual_mac_already_configured_aborts(hass):
     make_entry().add_to_hass(hass)

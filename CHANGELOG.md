@@ -3,6 +3,18 @@
 All notable changes to this project are documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.2.4] — 2026-12-29
+
+# 🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
+
+### 🐛 Bug fixes
+- **Config flow**: manual MAC entry now always sets the entry's unique ID (preventing duplicates and repeated discovery prompts), and adding an already-discovered probe via *Add integration* no longer aborts with `already_in_progress`.
+
+### 🧰 Maintenance
+- Added `categories` and `connectivity` metadata to `manifest.json`.
+
+# 🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
+
 ## [1.2.3] — 2026-12-16
 
 # 🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬

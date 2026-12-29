@@ -129,9 +129,8 @@ class FliprConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                 if not final_mac or not MAC_PATTERN.match(final_mac):
                     errors[CONF_MAC_ADDRESS] = "invalid_mac"
                 else:
-                    if final_mac != self._mac_address:
-                        await self.async_set_unique_id(final_mac)
-                        self._abort_if_unique_id_configured()
+                    await self.async_set_unique_id(final_mac, raise_on_progress=False)
+                    self._abort_if_unique_id_configured()
 
                     if not self._bt_name:
                         for info in async_discovered_service_info(self.hass, False):
