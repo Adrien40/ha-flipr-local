@@ -381,7 +381,7 @@ class FliprConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
             else:
                 final_mac = mac_raw.upper()
                 if final_mac != reconfigure_entry.data.get(CONF_MAC_ADDRESS):
-                    await self.async_set_unique_id(final_mac)
+                    await self.async_set_unique_id(final_mac, raise_on_progress=False)
                     self._abort_if_unique_id_configured()
 
                 bt_name = None

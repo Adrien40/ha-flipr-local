@@ -3,6 +3,15 @@
 All notable changes to this project are documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.2.5] — 2026-12-30
+
+# 🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
+
+### 🐛 Bug fixes
+- **Reconfigure flow**: replacing a probe with a newly discovered one no longer aborts with `already_in_progress` when its Bluetooth discovery flow is pending.
+
+# 🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
+
 ## [1.2.4] — 2026-12-29
 
 # 🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬

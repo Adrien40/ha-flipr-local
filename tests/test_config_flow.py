@@ -781,6 +781,30 @@ async def test_reconfigure_skips_other_devices_in_the_scan(hass, coordinator, en
     assert entry.data[CONF_MAC_ADDRESS] == NEW_MAC
 
 
+async def test_reconfigure_succeeds_while_bluetooth_discovery_in_progress(
+    hass, coordinator, entry
+):
+    """Reconfiguring to a replacement probe must not abort with
+    already_in_progress when a Bluetooth discovery flow for the new MAC
+    is already pending."""
+    new_info = _service_info(name="Flipr 99999", address=NEW_MAC)
+    with patch(DISCOVERED, return_value=[new_info]):
+        discovery = await hass.config_entries.flow.async_init(
+            DOMAIN, context={"source": SOURCE_BLUETOOTH}, data=new_info
+        )
+        assert discovery["type"] is FlowResultType.FORM
+
+        result = await _start_reconfigure(hass, entry)
+        result = await hass.config_entries.flow.async_configure(
+            result["flow_id"], {CONF_MAC_ADDRESS: NEW_MAC}
+        )
+        await hass.async_block_till_done()
+    assert result["type"] is FlowResultType.ABORT
+    assert result["reason"] == "reconfigure_successful"
+    assert entry.data[CONF_MAC_ADDRESS] == NEW_MAC
+    assert entry.unique_id == NEW_MAC
+
+
 async def test_user_flow_lists_nameless_device_matching_service_uuid(hass):
     """A Flipr advertising only a known service_uuid (no local name) must still
     appear once in the manual user-flow dropdown, matching manifest.json."""

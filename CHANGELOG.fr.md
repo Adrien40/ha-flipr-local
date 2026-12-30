@@ -3,6 +3,15 @@
 Toutes les modifications notables du projet sont documentées dans ce fichier.
 Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## [1.2.5] — 2026-12-30
+
+# 🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
+
+### 🐛 Corrections
+- **Flux de reconfiguration** : remplacer une sonde par une sonde déjà détectée en Bluetooth n'échoue plus avec `already_in_progress` lorsqu'un flux de découverte est en attente pour cette nouvelle adresse.
+
+# 🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
+
 ## [1.2.4] — 2026-12-29
 
 # 🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
