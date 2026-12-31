@@ -15,7 +15,12 @@ from homeassistant.components.bluetooth import (
 )
 from homeassistant.core import callback
 from homeassistant.data_entry_flow import section
+from homeassistant.helpers import device_registry as dr
+from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers import selector
+from homeassistant.helpers.device_registry import CONNECTION_BLUETOOTH
+from homeassistant.helpers.issue_registry import async_delete_issue
+from homeassistant.helpers.storage import Store
 
 from .const import (
     CONF_CHLORINE_MODEL,
@@ -53,6 +58,7 @@ from .const import (
     DOMAIN,
     FLIPR_SERVICE_UUIDS,
 )
+from .coordinator import format_mac_safe, stale_issue_id, store_key
 from .model import get_flipr_model
 from .validation import _flatten_sections, validate_calibration
 
@@ -379,10 +385,66 @@ class FliprConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
             if not MAC_PATTERN.match(mac_raw):
                 errors[CONF_MAC_ADDRESS] = "invalid_mac"
             else:
+                old_mac = str(reconfigure_entry.data.get(CONF_MAC_ADDRESS, "")).upper()
                 final_mac = mac_raw.upper()
-                if final_mac != reconfigure_entry.data.get(CONF_MAC_ADDRESS):
+                if final_mac != old_mac:
                     await self.async_set_unique_id(final_mac, raise_on_progress=False)
-                    self._abort_if_unique_id_configured()
+                    self._abort_if_unique_id_configured(reload_on_update=False)
+
+                    # Unload first so coordinator.async_shutdown() flushes any
+                    # pending in-memory settings (TAC/TH/TDS, etc.) to the old
+                    # storage file before copying it to the new address.
+                    if (
+                        reconfigure_entry.state
+                        is config_entries.ConfigEntryState.LOADED
+                    ):
+                        await self.hass.config_entries.async_unload(
+                            reconfigure_entry.entry_id
+                        )
+
+                    old_prefix = f"{old_mac}_"
+
+                    @callback
+                    def _migrate_entity(
+                        entity_entry: er.RegistryEntry,
+                    ) -> dict[str, Any] | None:
+                        if entity_entry.unique_id.startswith(old_prefix):
+                            suffix = entity_entry.unique_id[len(old_prefix) :]
+                            return {"new_unique_id": f"{final_mac}_{suffix}"}
+                        return None
+
+                    await er.async_migrate_entries(
+                        self.hass, reconfigure_entry.entry_id, _migrate_entity
+                    )
+
+                    device_reg = dr.async_get(self.hass)
+                    device_entry = device_reg.async_get_device(
+                        identifiers={(DOMAIN, old_mac)}
+                    )
+                    if (
+                        device_entry is not None
+                        and reconfigure_entry.entry_id in device_entry.config_entries
+                    ):
+                        device_reg.async_update_device(
+                            device_entry.id,
+                            new_identifiers={(DOMAIN, final_mac)},
+                            new_connections={(CONNECTION_BLUETOOTH, final_mac)},
+                        )
+
+                    old_store: Store[dict[str, Any]] = Store(
+                        self.hass, 1, store_key(old_mac)
+                    )
+                    stored_data = await old_store.async_load()
+                    if stored_data:
+                        new_store: Store[dict[str, Any]] = Store(
+                            self.hass, 1, store_key(final_mac)
+                        )
+                        await new_store.async_save(stored_data)
+                        await old_store.async_remove()
+
+                    async_delete_issue(
+                        self.hass, DOMAIN, stale_issue_id(format_mac_safe(old_mac))
+                    )
 
                 bt_name = None
                 for info in async_discovered_service_info(self.hass, False):

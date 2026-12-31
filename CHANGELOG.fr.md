@@ -3,6 +3,15 @@
 Toutes les modifications notables du projet sont documentées dans ce fichier.
 Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## [1.2.6] — 2026-12-31
+
+# 🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
+
+### 🐛 Corrections
+- **Flux de reconfiguration** : remplacer une sonde par une autre adresse MAC migre désormais les `unique_id` des entités existantes, met à jour l'appareil existant (sans créer d'appareil en doublon ni d'entités indisponibles) et transfère les réglages stockés (comme TAC, TH et TDS) vers la nouvelle adresse.
+
+# 🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
+
 ## [1.2.5] — 2026-12-30
 
 # 🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬

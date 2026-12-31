@@ -15,8 +15,13 @@ from homeassistant.config_entries import (
     SOURCE_BLUETOOTH,
     SOURCE_RECONFIGURE,
     SOURCE_USER,
+    ConfigEntryState,
 )
 from homeassistant.data_entry_flow import FlowResultType
+from homeassistant.helpers import device_registry as dr
+from homeassistant.helpers import entity_registry as er
+from homeassistant.helpers.device_registry import CONNECTION_BLUETOOTH
+from homeassistant.helpers.storage import Store
 
 from custom_components.flipr_local.const import (
     CONF_CHLORINE_MODEL,
@@ -35,6 +40,7 @@ from custom_components.flipr_local.const import (
     CONF_REFERENCE_TIME,
     CONF_SCAN_INTERVAL,
     CONF_SYNC_MODE,
+    CONF_TAC,
     CONF_TEMP_MAX,
     CONF_TEMP_MIN,
     CONF_TEMP_OFFSET,
@@ -42,6 +48,7 @@ from custom_components.flipr_local.const import (
     DOMAIN,
     FLIPR_SERVICE_UUIDS,
 )
+from custom_components.flipr_local.coordinator import store_key
 from custom_components.flipr_local.validation import (
     _flatten_sections,
     _to_float,
@@ -642,6 +649,93 @@ async def test_reconfigure_updates_mac(hass, coordinator, entry):
     assert result["reason"] == "reconfigure_successful"
     assert entry.data[CONF_MAC_ADDRESS] == NEW_MAC
     assert entry.unique_id == NEW_MAC
+
+
+async def test_reconfigure_migrates_entities_device_and_storage(
+    hass, coordinator, entry
+):
+    """Reconfiguring to a new MAC must keep the same entity_ids, update the
+    existing device instead of creating a second one, and preserve stored
+    settings such as TAC."""
+    ent_reg = er.async_get(hass)
+    dev_reg = dr.async_get(hass)
+
+    entities_before = {
+        e.entity_id for e in er.async_entries_for_config_entry(ent_reg, entry.entry_id)
+    }
+    assert entities_before
+    devices_before = dr.async_entries_for_config_entry(dev_reg, entry.entry_id)
+    assert len(devices_before) == 1
+    device_id_before = devices_before[0].id
+
+    tac_entity_id = ent_reg.async_get_entity_id("number", DOMAIN, f"{MAC}_{CONF_TAC}")
+    assert tac_entity_id is not None
+    await hass.services.async_call(
+        "number",
+        "set_value",
+        {"entity_id": tac_entity_id, "value": 120},
+        blocking=True,
+    )
+    assert coordinator.data[CONF_TAC] == 120
+
+    with patch(DISCOVERED, return_value=[]):
+        result = await _start_reconfigure(hass, entry)
+        result = await hass.config_entries.flow.async_configure(
+            result["flow_id"], {CONF_MAC_ADDRESS: NEW_MAC}
+        )
+        await hass.async_block_till_done(wait_background_tasks=True)
+
+    assert result["type"] is FlowResultType.ABORT
+    assert result["reason"] == "reconfigure_successful"
+    assert entry.state is ConfigEntryState.LOADED
+
+    entries_after = er.async_entries_for_config_entry(ent_reg, entry.entry_id)
+    assert {e.entity_id for e in entries_after} == entities_before
+    assert all(e.unique_id.startswith(f"{NEW_MAC}_") for e in entries_after)
+
+    devices_after = dr.async_entries_for_config_entry(dev_reg, entry.entry_id)
+    assert len(devices_after) == 1
+    assert devices_after[0].id == device_id_before
+    assert devices_after[0].identifiers == {(DOMAIN, NEW_MAC)}
+    assert devices_after[0].connections == {(CONNECTION_BLUETOOTH, NEW_MAC)}
+
+    tac_state = hass.states.get(tac_entity_id)
+    assert tac_state is not None
+    assert float(tac_state.state) == 120.0
+    assert entry.runtime_data.data[CONF_TAC] == 120
+
+    assert await Store(hass, 1, store_key(MAC)).async_load() is None
+    new_stored = await Store(hass, 1, store_key(NEW_MAC)).async_load()
+    assert new_stored is not None
+    assert new_stored[CONF_TAC] == 120
+
+
+async def test_reconfigure_unloaded_entry_without_device_or_store(hass):
+    """Reconfiguring an unloaded entry with no device or stored file succeeds
+    and leaves unrelated entity unique IDs untouched."""
+    entry = make_entry()
+    entry.add_to_hass(hass)
+    ent_reg = er.async_get(hass)
+    ent_reg.async_get_or_create(
+        "sensor", DOMAIN, "unrelated_unique_id", config_entry=entry
+    )
+
+    with (
+        patch(DISCOVERED, return_value=[]),
+        patch(SETUP, return_value=True),
+    ):
+        result = await _start_reconfigure(hass, entry)
+        result = await hass.config_entries.flow.async_configure(
+            result["flow_id"], {CONF_MAC_ADDRESS: NEW_MAC}
+        )
+        await hass.async_block_till_done()
+
+    assert result["type"] is FlowResultType.ABORT
+    assert result["reason"] == "reconfigure_successful"
+    assert entry.data[CONF_MAC_ADDRESS] == NEW_MAC
+    assert (
+        ent_reg.async_get_entity_id("sensor", DOMAIN, "unrelated_unique_id") is not None
+    )
 
 
 async def test_reconfigure_rejects_invalid_mac(hass, coordinator, entry):

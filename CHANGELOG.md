@@ -3,6 +3,15 @@
 All notable changes to this project are documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.2.6] — 2026-12-31
+
+# 🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
+
+### 🐛 Bug fixes
+- **Reconfigure flow**: replacing a probe with a different MAC address now migrates existing entity unique IDs, updates the existing device identifiers/connections (avoiding duplicate devices and orphaned entities), and copies stored settings (such as TAC, TH, and TDS) to the new address.
+
+# 🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
+
 ## [1.2.5] — 2026-12-30
 
 # 🐬🐬🐬🐬🐬🐬🐬🐬🐬🐬
